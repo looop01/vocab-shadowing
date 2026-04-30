@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Vocabulary Shadowing</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    background: #f5f5f3;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 1rem;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    padding: 0 0.25rem;
+  }
+  .prog { font-size: 13px; color: #888; }
+  .timing-info { font-size: 12px; color: #aaa; }
+
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 1.4rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .phase {
+    font-size: 12px;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 0.5rem;
+    min-height: 18px;
+  }
+  .word {
+    font-size: 28px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 0.2rem;
+    line-height: 1.2;
+  }
+  .jp { font-size: 13px; color: #aaa; margin-bottom: 0.75rem; }
+  .example {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.65;
+    font-style: italic;
+    margin-bottom: 0.75rem;
+    min-height: 24px;
+  }
+  .bar-wrap {
+    height: 4px;
+    background: #e8e8e8;
+    border-radius: 2px;
+    margin-bottom: 0.4rem;
+    overflow: hidden;
+  }
+  .bar {
+    height: 4px;
+    border-radius: 2px;
+    background: #111;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+  .countdown { font-size: 12px; color: #aaa; min-height: 16px; }
+
+  .btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .btn {
+    padding: 14px 8px;
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 10px;
+    background: #fff;
+    color: #111;
+    cursor: pointer;
+    font-size: 15px;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.1s, transform 0.1s;
+  }
+  .btn:active { background: #f0f0ee; transform: scale(0.97); }
+
+  .btn-primary {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+    font-weight: 600;
+  }
+  .btn-primary:active { opacity: 0.8; }
+
+  .btn-auto {
+    grid-column: 1 / -1;
+    background: #fff;
+    color: #111;
+  }
+  .btn-auto-on {
+    background: #e6f4ec;
+    color: #1a7a40;
+    border-color: #8ecfaa;
+    font-weight: 600;
+  }
+
+  .nav-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body { background: #1a1a1a; color: #f0f0ee; }
+    .card { background: #252525; border-color: rgba(255,255,255,0.08); }
+    .word { color: #f0f0ee; }
+    .jp { color: #666; }
+    .example { color: #999; }
+    .bar-wrap { background: #333; }
+    .bar { background: #f0f0ee; }
+    .phase { color: #999; }
+    .countdown { color: #666; }
+    .btn { background: #252525; border-color: rgba(255,255,255,0.12); color: #f0f0ee; }
+    .btn:active { background: #333; }
+    .btn-primary { background: #f0f0ee; color: #111; border-color: #f0f0ee; }
+    .btn-auto-on { background: #1a3d28; color: #6fcf97; border-color: #3d7a57; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="prog" id="prog">1 / 42</span>
+    <span class="timing-info" id="timing-info"></span>
+  </div>
+
+  <div class="card">
+    <div class="phase" id="phase">再生ボタンで開始</div>
+    <div class="word" id="word">—</div>
+    <div class="jp" id="jp"></div>
+    <div class="example" id="ex"></div>
+    <div class="bar-wrap"><div class="bar" id="bar"></div></div>
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <div class="btns">
+    <button class="btn btn-primary" onclick="startCurrent()">▶ 再生</button>
+    <button class="btn btn-auto" id="auto-btn" onclick="toggleAuto()">自動進行: OFF</button>
+  </div>
+  <div class="nav-row">
+    <button class="btn" onclick="prevWord()">← 戻る</button>
+    <button class="btn" onclick="nextWord()">次へ →</button>
+  </div>
+</div>
+
+<script>
+const data = [
+  {word:"versatile", jp:"多才・多用途", ex:"Hoyte van Hoytema is a versatile director of photography."},
+  {word:"solid choice", jp:"堅実な選択", ex:"I think it is a solid choice."},
+  {word:"consist", jp:"成り立つ", ex:"It is an f2 consisting of 10 elements in 9 groups."},
+  {word:"blasphemy", jp:"冒涜", ex:"That sounds like blasphemy."},
+  {word:"ensure", jp:"確保する・保証する", ex:"In order to ensure a closely matched set."},
+  {word:"colorimetry", jp:"色彩測定", ex:"In terms of consistency and colorimetry."},
+  {word:"consistency", jp:"一貫性", ex:"In terms of consistency and colorimetry."},
+  {word:"consistent", jp:"一貫した", ex:"There is a consistent theme running underneath them all."},
+  {word:"recuse", jp:"忌避する", ex:"I'll tell you what I'm gonna recuse myself from giving my personal review."},
+  {word:"clan", jp:"一族", ex:"You are as its father a clan of two."},
+  {word:"transgression", jp:"罪・そむき", ex:"I'm going to Mandalore so that I may be forgiven for my transgressions."},
+  {word:"fracture", jp:"骨折・亀裂", ex:"Fractured our people — where are you then?"},
+  {word:"preconception", jp:"先入観", ex:"No preconception what you do."},
+  {word:"covet", jp:"切望する", ex:"Hoyte van Hoytema has become one of the most coveted cinematographers working today."},
+  {word:"intimacy", jp:"親密さ", ex:""},
+  {word:"embryos", jp:"胚・胎児", ex:"It would be a series of photos of preserved embryos he took in 1965."},
+  {word:"peasant", jp:"農民", ex:"You peasants are all the same — no appreciation of beauty."},
+  {word:"appreciation", jp:"鑑賞・感謝", ex:"No appreciation of beauty."},
+  {word:"regard", jp:"尊重・注意", ex:"Beauty would be held in much higher regard."},
+  {word:"vacate", jp:"立ち退く", ex:"This is the final order to vacate — we are taking the roof off."},
+  {word:"buckle up", jp:"シートベルトを締める", ex:"Buckle up! It's gonna be a mega video."},
+  {word:"abbreviate", jp:"略する・短縮する", ex:""},
+  {word:"distinct", jp:"明確な・別個の", ex:"Watching Sofia Coppola's work, there is often a distinct mood."},
+  {word:"come across", jp:"出会う・出くわす", ex:"Best 50mm vintage lenses that I've ever come across."},
+  {word:"consequences", jp:"結果・帰結", ex:"All of these characters are dealing with the consequences of isolation."},
+  {word:"discernible", jp:"識別可能な", ex:"Long takes without discernible cuts."},
+  {word:"consecutive", jp:"連続する", ex:"Lighting him up with consecutive hooks."},
+  {word:"inherit", jp:"受け継ぐ", ex:"The camera empire that I just inherited."},
+  {word:"esteem", jp:"尊敬・尊重", ex:"To explain the esteem in which Leicas are held."},
+  {word:"criteria", jp:"基準・条件", ex:""},
+  {word:"gravitate", jp:"引き寄せられる", ex:"I always gravitate towards some place that really looks…"},
+  {word:"reinvent", jp:"作り直す・一新する", ex:"We're reinventing you."},
+  {word:"compliment", jp:"褒め言葉", ex:"That's a nice compliment!"},
+  {word:"admire", jp:"称賛する", ex:"I really admire your dedication."},
+  {word:"bleak", jp:"希望のない・荒涼とした", ex:"No matter how bleak it seems."},
+  {word:"perceive", jp:"知覚する・気づく", ex:"But maybe the problem is not information, but how we perceive it?"},
+  {word:"preachy", jp:"説教くさい", ex:"I didn't wanna make a preachy documentary."},
+  {word:"takeaway", jp:"持ち帰るメッセージ", ex:""},
+  {word:"hit it off", jp:"意気投合する", ex:"We hit it off right away — at least I hope he feels the same!"},
+  {word:"vulnerable", jp:"素直になる・さらけ出す", ex:"I try to be vulnerable and show my true self."},
+  {word:"intuition", jp:"直感・インスピレーション", ex:"Follow my intuition."},
+  {word:"spot on", jp:"完璧・その通り", ex:"Your observation is spot on."},
+];
+
+let idx = 0;
+let timerInterval = null;
+let autoMode = false;
+
+const wordEl = document.getElementById('word');
+const jpEl = document.getElementById('jp');
+const exEl = document.getElementById('ex');
+const barEl = document.getElementById('bar');
+const phaseEl = document.getElementById('phase');
+const progEl = document.getElementById('prog');
+const timingEl = document.getElementById('timing-info');
+const cdEl = document.getElementById('countdown');
+const autoBtn = document.getElementById('auto-btn');
+
+function calcDelay(text) {
+  if (!text || text.trim() === '' || text === '—') return 2200;
+  const words = text.trim().split(/\s+/).length;
+  return Math.round((words * 350 + 1500) * 1.1);
+}
+
+function updateDisplay() {
+  const d = data[idx];
+  wordEl.textContent = d.word;
+  jpEl.textContent = d.jp;
+  exEl.textContent = (d.ex && d.ex !== '') ? d.ex : '—';
+  progEl.textContent = (idx + 1) + ' / ' + data.length;
+  barEl.style.width = '0%';
+  phaseEl.textContent = autoMode ? '自動再生待機中...' : '再生ボタンで開始';
+  cdEl.textContent = '';
+  const wD = calcDelay(d.word);
+  const eD = d.ex ? calcDelay(d.ex) : 0;
+  timingEl.textContent = eD ? (wD/1000).toFixed(1) + 's + ' + (eD/1000).toFixed(1) + 's' : (wD/1000).toFixed(1) + 's';
+}
+
+function clearTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function animateBar(durationMs, label, onDone) {
+  clearTimer();
+  phaseEl.textContent = label;
+  barEl.style.width = '0%';
+  const steps = 200;
+  const stepMs = durationMs / steps;
+  let p = 0;
+  timerInterval = setInterval(() => {
+    p++;
+    barEl.style.width = Math.round(p / steps * 100) + '%';
+    const rem = Math.ceil((durationMs - p * stepMs) / 1000);
+    cdEl.textContent = rem > 0 ? rem + '秒' : '';
+    if (p >= steps) {
+      clearTimer();
+      cdEl.textContent = '';
+      if (onDone) onDone();
+    }
+  }, stepMs);
+}
+
+function speak(text, onEnd) {
+  if (!window.speechSynthesis) { setTimeout(onEnd, 800); return; }
+  speechSynthesis.cancel();
+  setTimeout(() => {
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'en-US';
+    utt.rate = 0.85;
+    utt.onend = onEnd;
+    utt.onerror = onEnd;
+    speechSynthesis.speak(utt);
+  }, 600);
+}
+
+function startCurrent() {
+  clearTimer();
+  const d = data[idx];
+  phaseEl.textContent = '▶ 読み上げ中...';
+  barEl.style.width = '0%';
+  speak(d.word, () => {
+    animateBar(calcDelay(d.word), 'シャドーイング！声に出して', () => {
+      if (d.ex && d.ex.trim() !== '') {
+        phaseEl.textContent = '▶ 例文を読み上げ中...';
+        speak(d.ex, () => {
+          animateBar(calcDelay(d.ex), '例文シャドーイング！', () => {
+            onComplete();
+          });
+        });
+      } else {
+        onComplete();
+      }
+    });
+  });
+}
+
+function onComplete() {
+  phaseEl.textContent = '完了';
+  barEl.style.width = '100%';
+  if (autoMode) {
+    if (idx < data.length - 1) {
+      setTimeout(() => { idx++; updateDisplay(); startCurrent(); }, 800);
+    } else {
+      phaseEl.textContent = '全単語完了！';
+      autoMode = false;
+      autoBtn.textContent = '自動進行: OFF';
+      autoBtn.classList.remove('btn-auto-on');
+    }
+  }
+}
+
+function toggleAuto() {
+  autoMode = !autoMode;
+  if (autoMode) {
+    autoBtn.textContent = '自動進行: ON — タップで停止';
+    autoBtn.classList.add('btn-auto-on');
+    startCurrent();
+  } else {
+    autoBtn.textContent = '自動進行: OFF';
+    autoBtn.classList.remove('btn-auto-on');
+    clearTimer();
+    phaseEl.textContent = '停止しました';
+  }
+}
+
+function nextWord() {
+  clearTimer();
+  if (idx < data.length - 1) { idx++; updateDisplay(); startCurrent(); }
+}
+
+function prevWord() {
+  clearTimer();
+  if (idx > 0) { idx--; updateDisplay(); startCurrent(); }
+}
+
+updateDisplay();
+</script>
+</body>
+</html>

@@ -70,6 +70,10 @@
     transition: width 0.1s linear;
   }
   .countdown { font-size: 12px; color: #aaa; min-height: 16px; }
+  .src-link { display: inline-block; font-size: 11px; color: #aaa; text-decoration: none; margin-top: 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 1px; word-break: break-all; }
+  .src-link:active { color: #666; }
+  .ex-jp { font-size: 13px; color: #aaa; margin-top: -0.4rem; margin-bottom: 0.6rem; min-height: 0; line-height: 1.5; }
+  @media (prefers-color-scheme: dark) { .src-link { color: #555; border-bottom-color: rgba(255,255,255,0.1); } .src-link:active { color: #999; } .ex-jp { color: #555; } }
 
   .btns {
     display: grid;
@@ -146,6 +150,8 @@
     <div class="word" id="word">—</div>
     <div class="jp" id="jp"></div>
     <div class="example" id="ex"></div>
+    <div class="ex-jp" id="ex-jp"></div>
+    <a class="src-link" id="src-link" href="#" target="_blank" style="display:none"></a>
     <div class="bar-wrap"><div class="bar" id="bar"></div></div>
     <div class="countdown" id="countdown"></div>
   </div>
@@ -162,48 +168,48 @@
 
 <script>
 const data = [
-  {word:"versatile", jp:"多才・多用途", ex:"Hoyte van Hoytema is a versatile director of photography."},
-  {word:"solid choice", jp:"堅実な選択", ex:"I think it is a solid choice."},
-  {word:"consist", jp:"成り立つ", ex:"It is an f2 consisting of 10 elements in 9 groups."},
-  {word:"blasphemy", jp:"冒涜", ex:"That sounds like blasphemy."},
-  {word:"ensure", jp:"確保する・保証する", ex:"In order to ensure a closely matched set."},
-  {word:"colorimetry", jp:"色彩測定", ex:"In terms of consistency and colorimetry."},
-  {word:"consistency", jp:"一貫性", ex:"In terms of consistency and colorimetry."},
-  {word:"consistent", jp:"一貫した", ex:"There is a consistent theme running underneath them all."},
-  {word:"recuse", jp:"忌避する", ex:"I'll tell you what I'm gonna recuse myself from giving my personal review."},
-  {word:"clan", jp:"一族", ex:"You are as its father a clan of two."},
-  {word:"transgression", jp:"罪・そむき", ex:"I'm going to Mandalore so that I may be forgiven for my transgressions."},
-  {word:"fracture", jp:"骨折・亀裂", ex:"Fractured our people — where are you then?"},
-  {word:"preconception", jp:"先入観", ex:"No preconception what you do."},
-  {word:"covet", jp:"切望する", ex:"Hoyte van Hoytema has become one of the most coveted cinematographers working today."},
-  {word:"intimacy", jp:"親密さ", ex:""},
-  {word:"embryos", jp:"胚・胎児", ex:"It would be a series of photos of preserved embryos he took in 1965."},
-  {word:"peasant", jp:"農民", ex:"You peasants are all the same — no appreciation of beauty."},
-  {word:"appreciation", jp:"鑑賞・感謝", ex:"No appreciation of beauty."},
-  {word:"regard", jp:"尊重・注意", ex:"Beauty would be held in much higher regard."},
-  {word:"vacate", jp:"立ち退く", ex:"This is the final order to vacate — we are taking the roof off."},
-  {word:"buckle up", jp:"シートベルトを締める", ex:"Buckle up! It's gonna be a mega video."},
-  {word:"abbreviate", jp:"略する・短縮する", ex:""},
-  {word:"distinct", jp:"明確な・別個の", ex:"Watching Sofia Coppola's work, there is often a distinct mood."},
-  {word:"come across", jp:"出会う・出くわす", ex:"Best 50mm vintage lenses that I've ever come across."},
-  {word:"consequences", jp:"結果・帰結", ex:"All of these characters are dealing with the consequences of isolation."},
-  {word:"discernible", jp:"識別可能な", ex:"Long takes without discernible cuts."},
-  {word:"consecutive", jp:"連続する", ex:"Lighting him up with consecutive hooks."},
-  {word:"inherit", jp:"受け継ぐ", ex:"The camera empire that I just inherited."},
-  {word:"esteem", jp:"尊敬・尊重", ex:"To explain the esteem in which Leicas are held."},
-  {word:"criteria", jp:"基準・条件", ex:""},
-  {word:"gravitate", jp:"引き寄せられる", ex:"I always gravitate towards some place that really looks…"},
-  {word:"reinvent", jp:"作り直す・一新する", ex:"We're reinventing you."},
-  {word:"compliment", jp:"褒め言葉", ex:"That's a nice compliment!"},
-  {word:"admire", jp:"称賛する", ex:"I really admire your dedication."},
-  {word:"bleak", jp:"希望のない・荒涼とした", ex:"No matter how bleak it seems."},
-  {word:"perceive", jp:"知覚する・気づく", ex:"But maybe the problem is not information, but how we perceive it?"},
-  {word:"preachy", jp:"説教くさい", ex:"I didn't wanna make a preachy documentary."},
-  {word:"takeaway", jp:"持ち帰るメッセージ", ex:""},
-  {word:"hit it off", jp:"意気投合する", ex:"We hit it off right away — at least I hope he feels the same!"},
-  {word:"vulnerable", jp:"素直になる・さらけ出す", ex:"I try to be vulnerable and show my true self."},
-  {word:"intuition", jp:"直感・インスピレーション", ex:"Follow my intuition."},
-  {word:"spot on", jp:"完璧・その通り", ex:"Your observation is spot on."},
+  {word:"versatile", jp:"多才・多用途", ex:"Hoyte van Hoytema is a versatile director of photography.", exJp:"", url:"https://youtu.be/-m62SxtlyQI?t=54"},
+  {word:"solid choice", jp:"堅実な選択", ex:"I think it is a solid choice.", exJp:"", url:"https://youtu.be/H2rKhXN0dws?t=1017"},
+  {word:"consist", jp:"成り立つ", ex:"It is an f2 consisting of 10 elements in 9 groups.", exJp:"", url:"https://youtu.be/H2rKhXN0dws?t=1017"},
+  {word:"blasphemy", jp:"冒涜", ex:"That sounds like blasphemy.", exJp:"", url:"https://youtu.be/VY1U4bOD2mo?t=67"},
+  {word:"ensure", jp:"確保する・保証する", ex:"In order to ensure a closely matched set.", exJp:"厳密に一致するセットを保証するため", url:""},
+  {word:"colorimetry", jp:"色彩測定", ex:"In terms of consistency and colorimetry.", exJp:"一貫性と色彩測定の観点から", url:""},
+  {word:"consistency", jp:"一貫性", ex:"In terms of consistency and colorimetry.", exJp:"一貫性と色彩測定の観点から", url:""},
+  {word:"consistent", jp:"一貫した", ex:"There is a consistent theme running underneath them all.", exJp:"", url:"https://youtu.be/_6fqTXhUPY8?si=wzWlX2SNpCuKtWCZ&t=85"},
+  {word:"recuse", jp:"忌避する", ex:"I'll tell you what I'm gonna recuse myself from giving my personal review.", exJp:"", url:"https://youtu.be/HsSY8CF4iC4?t=205"},
+  {word:"clan", jp:"一族", ex:"You are as its father a clan of two.", exJp:"", url:"https://youtu.be/bbLYFhtA9Cg?t=18"},
+  {word:"transgression", jp:"罪・そむき", ex:"I'm going to Mandalore so that I may be forgiven for my transgressions.", exJp:"", url:"https://youtu.be/bbLYFhtA9Cg?t=37"},
+  {word:"fracture", jp:"骨折・亀裂", ex:"Fractured our people — where are you then?", exJp:"", url:"https://youtu.be/bbLYFhtA9Cg?t=37"},
+  {word:"preconception", jp:"先入観", ex:"No preconception what you do.", exJp:"", url:""},
+  {word:"covet", jp:"切望する", ex:"Hoyte van Hoytema has become one of the most coveted cinematographers working today.", exJp:"", url:"https://youtu.be/-m62SxtlyQI?t=2"},
+  {word:"intimacy", jp:"親密さ", ex:"", exJp:"", url:"https://youtu.be/-m62SxtlyQI?t=483"},
+  {word:"embryos", jp:"胚・胎児", ex:"It would be a series of photos of preserved embryos he took in 1965.", exJp:"", url:"https://youtu.be/pIrZw_mNqjg?si=KBiVIN87_haSzrLp&t=272"},
+  {word:"peasant", jp:"農民", ex:"You peasants are all the same — no appreciation of beauty.", exJp:"", url:"https://youtu.be/2pSGZt-mhSY?si=91WFFD4b1_Yvyg-J&t=22"},
+  {word:"appreciation", jp:"鑑賞・感謝", ex:"No appreciation of beauty.", exJp:"", url:"https://youtu.be/2pSGZt-mhSY?si=91WFFD4b1_Yvyg-J&t=22"},
+  {word:"regard", jp:"尊重・注意", ex:"Beauty would be held in much higher regard.", exJp:"", url:"https://youtu.be/2pSGZt-mhSY?si=91WFFD4b1_Yvyg-J&t=22"},
+  {word:"vacate", jp:"立ち退く", ex:"This is the final order to vacate — we are taking the roof off.", exJp:"", url:"https://youtu.be/2pSGZt-mhSY?si=zCiHtY18XskCfF-A&t=29"},
+  {word:"buckle up", jp:"シートベルトを締める", ex:"Buckle up! It's gonna be a mega video.", exJp:"", url:"https://youtu.be/XxOh12Uhg08?si=SXnX7ri_XuEBMRJ0"},
+  {word:"abbreviate", jp:"略する・短縮する", ex:"Please do not abbreviate your address on the application form.", exJp:"申請書では住所を省略しないでください。", url:""},
+  {word:"distinct", jp:"明確な・別個の", ex:"Watching Sofia Coppola's work, there is often a distinct mood.", exJp:"", url:"https://youtu.be/_6fqTXhUPY8?si=dgb8HluelJFlhReV&t=72"},
+  {word:"come across", jp:"出会う・出くわす", ex:"Best 50mm vintage lenses that I've ever come across.", exJp:"", url:"https://youtu.be/H2rKhXN0dws?si=PtF7PJNhCvsWVPpl&t=1110"},
+  {word:"consequences", jp:"結果・帰結", ex:"All of these characters are dealing with the consequences of isolation.", exJp:"", url:"https://youtu.be/_6fqTXhUPY8?si=-gkSgt_jofaOvpQT&t=87"},
+  {word:"discernible", jp:"識別可能な", ex:"Long takes without discernible cuts.", exJp:"", url:"https://youtu.be/eqvM4r4GDAM?si=nxbvazjszi0PpYjE&t=365"},
+  {word:"consecutive", jp:"連続する", ex:"Lighting him up with consecutive hooks.", exJp:"", url:"https://youtu.be/TCkTatcGCn4?si=Ro2iOSgL-dUM2kMu&t=175"},
+  {word:"inherit", jp:"受け継ぐ", ex:"The camera empire that I just inherited.", exJp:"", url:"https://youtu.be/10x32_0zvIA?si=YMUP-aXZFzKuPXT3&t=875"},
+  {word:"esteem", jp:"尊敬・尊重", ex:"To explain the esteem in which Leicas are held.", exJp:"", url:"https://youtu.be/10x32_0zvIA?si=ivU3JRaNorP08nLx&t=1272"},
+  {word:"criteria", jp:"基準・条件", ex:"", exJp:"", url:"https://youtu.be/4A_kmjtsJ7c?si=20m76YIoeZdOFYuN&t=11"},
+  {word:"gravitate", jp:"引き寄せられる", ex:"I always gravitate towards some place that really looks…", exJp:"", url:"https://youtu.be/6DdjQBdJ8Q4?si=Ov3n5x8TZo_Fm6er&t=48"},
+  {word:"reinvent", jp:"作り直す・一新する", ex:"We're reinventing you.", exJp:"", url:"https://youtu.be/ATGaqU6Srcc?si=c8_ifnHyQurpUdI4&t=118"},
+  {word:"compliment", jp:"褒め言葉", ex:"That's a nice compliment!", exJp:"それは素敵な褒め言葉だね！", url:""},
+  {word:"admire", jp:"称賛する", ex:"I really admire your dedication.", exJp:"あなたのひたむきな姿勢には、本当に感服します。", url:""},
+  {word:"bleak", jp:"希望のない・荒涼とした", ex:"No matter how bleak it seems.", exJp:"どんなに希望のない状況に思えても", url:"https://youtu.be/kOTxSzIUQ84?si=znzuW10D44dWwPsc&t=55"},
+  {word:"perceive", jp:"知覚する・気づく", ex:"But maybe the problem is not information, but how we perceive it?", exJp:"", url:""},
+  {word:"preachy", jp:"説教くさい", ex:"I didn't wanna make a preachy documentary.", exJp:"説教じみたドキュメンタリーにはしたくなかった。", url:""},
+  {word:"takeaway", jp:"持ち帰るメッセージ", ex:"", exJp:"", url:""},
+  {word:"hit it off", jp:"意気投合する", ex:"We hit it off right away — at least I hope he feels the same!", exJp:"すぐ打ち解けましたよ。彼もそう思ってくれてるといいけど！", url:""},
+  {word:"vulnerable", jp:"素直になる・さらけ出す", ex:"I try to be vulnerable and show my true self.", exJp:"自分を素直に出すようにしています。", url:""},
+  {word:"intuition", jp:"直感・インスピレーション", ex:"Follow my intuition.", exJp:"直感に従って", url:"https://youtu.be/se0oB--AHZw?si=aW8dCHbIVPZr3_wx&t=208"},
+  {word:"spot on", jp:"完璧・その通り", ex:"Your observation is spot on.", exJp:"あなたの観察は完璧です。", url:""},
 ];
 
 let idx = 0;
@@ -213,6 +219,8 @@ let autoMode = false;
 const wordEl = document.getElementById('word');
 const jpEl = document.getElementById('jp');
 const exEl = document.getElementById('ex');
+const exJpEl = document.getElementById('ex-jp');
+const srcEl = document.getElementById('src-link');
 const barEl = document.getElementById('bar');
 const phaseEl = document.getElementById('phase');
 const progEl = document.getElementById('prog');
@@ -231,6 +239,14 @@ function updateDisplay() {
   wordEl.textContent = d.word;
   jpEl.textContent = d.jp;
   exEl.textContent = (d.ex && d.ex !== '') ? d.ex : '—';
+  exJpEl.textContent = (d.exJp && d.exJp !== '') ? d.exJp : '';
+  if (d.url) {
+    srcEl.href = d.url;
+    srcEl.textContent = '▶ ' + d.url.replace('https://','').replace('youtu.be','youtu.be').split('?')[0] + ' で確認';
+    srcEl.style.display = 'inline-block';
+  } else {
+    srcEl.style.display = 'none';
+  }
   progEl.textContent = (idx + 1) + ' / ' + data.length;
   barEl.style.width = '0%';
   phaseEl.textContent = autoMode ? '自動再生待機中...' : '再生ボタンで開始';

@@ -14,76 +14,28 @@
     padding: 1rem;
   }
   .wrap { max-width: 480px; margin: 0 auto; }
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.75rem;
-    padding: 0 0.25rem;
-  }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; padding: 0 0.25rem; }
   .prog { font-size: 13px; color: #888; }
   .timing-info { font-size: 12px; color: #aaa; }
-  .card {
-    background: #fff;
-    border-radius: 14px;
-    border: 1px solid rgba(0,0,0,0.08);
-    padding: 1.4rem 1.25rem;
-    margin-bottom: 0.75rem;
-  }
+  .card { background: #fff; border-radius: 14px; border: 1px solid rgba(0,0,0,0.08); padding: 1.4rem 1.25rem; margin-bottom: 0.75rem; }
   .phase { font-size: 12px; font-weight: 500; color: #666; margin-bottom: 0.5rem; min-height: 18px; }
-  .word { font-size: 28px; font-weight: 600; color: #111; margin-bottom: 0.2rem; line-height: 1.2; }
+  .word { font-size: 26px; font-weight: 600; color: #111; margin-bottom: 0.2rem; line-height: 1.25; }
   .jp { font-size: 13px; color: #aaa; margin-bottom: 0.75rem; }
-  .example {
-    font-size: 15px;
-    color: #555;
-    line-height: 1.65;
-    font-style: italic;
-    margin-bottom: 0.4rem;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-  .ex-jp {
-    font-size: 13px;
-    color: #888;
-    margin-bottom: 0.6rem;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
+  .example { font-size: 15px; color: #555; line-height: 1.65; font-style: italic; margin-bottom: 0.4rem; white-space: pre-wrap; word-break: break-word; }
+  .ex-jp { font-size: 13px; color: #888; margin-bottom: 0.6rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
   .bar-wrap { height: 4px; background: #e8e8e8; border-radius: 2px; margin-bottom: 0.4rem; overflow: hidden; }
   .bar { height: 4px; border-radius: 2px; background: #111; width: 0%; transition: width 0.1s linear; }
   .countdown { font-size: 12px; color: #aaa; min-height: 16px; }
-  .src-link {
-    display: inline-block;
-    font-size: 11px;
-    color: #aaa;
-    text-decoration: none;
-    margin-top: 0.5rem;
-    border-bottom: 1px solid rgba(0,0,0,0.1);
-    padding-bottom: 1px;
-    word-break: break-all;
-  }
+  .src-link { display: inline-block; font-size: 11px; color: #aaa; text-decoration: none; margin-top: 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 1px; }
   .src-link:active { color: #666; }
   .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-  .btn {
-    padding: 14px 8px;
-    border: 1px solid rgba(0,0,0,0.15);
-    border-radius: 10px;
-    background: #fff;
-    color: #111;
-    cursor: pointer;
-    font-size: 15px;
-    text-align: center;
-    -webkit-tap-highlight-color: transparent;
-    transition: background 0.1s, transform 0.1s;
-  }
+  .btn { padding: 14px 8px; border: 1px solid rgba(0,0,0,0.15); border-radius: 10px; background: #fff; color: #111; cursor: pointer; font-size: 15px; text-align: center; -webkit-tap-highlight-color: transparent; transition: background 0.1s, transform 0.1s; }
   .btn:active { background: #f0f0ee; transform: scale(0.97); }
   .btn-primary { background: #111; color: #fff; border-color: #111; font-weight: 600; }
   .btn-primary:active { opacity: 0.8; }
-  .btn-auto { grid-column: 1 / -1; background: #fff; color: #111; }
+  .btn-auto { grid-column: 1 / -1; }
   .btn-auto-on { background: #e6f4ec; color: #1a7a40; border-color: #8ecfaa; font-weight: 600; }
   .nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
   @media (prefers-color-scheme: dark) {
     body { background: #1a1a1a; color: #f0f0ee; }
     .card { background: #252525; border-color: rgba(255,255,255,0.08); }
@@ -107,7 +59,7 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <span class="prog" id="prog">1 / 46</span>
+    <span class="prog" id="prog">1 / 49</span>
     <span class="timing-info" id="timing-info"></span>
   </div>
   <div class="card">
@@ -128,6 +80,10 @@
     <button class="btn" onclick="prevWord()">← 戻る</button>
     <button class="btn" onclick="nextWord()">次へ →</button>
   </div>
+  <div class="nav-row" style="margin-top:8px;">
+    <button class="btn" style="font-size:13px;" onclick="jumpWord(-20)">⏮ 20個前へ</button>
+    <button class="btn" style="font-size:13px;" onclick="jumpWord(20)">20個先へ ⏭</button>
+  </div>
 </div>
 
 <script>
@@ -140,7 +96,7 @@ const data = [
   {word:"colorimetry", jp:"色彩測定・比色分析", ex:"In terms of consistency and colorimetry.", exJp:"一貫性と色彩測定の観点から", url:""},
   {word:"consistency", jp:"一貫性・整合性", ex:"In terms of consistency and colorimetry.", exJp:"一貫性と色彩測定の観点から", url:""},
   {word:"consistent", jp:"一貫した", ex:"There is a consistent theme running underneath them all.", exJp:"", url:"https://youtu.be/_6fqTXhUPY8?si=wzWlX2SNpCuKtWCZ&t=85"},
-  {word:"recuse", jp:"忌避する", ex:"I'll tell you what I'm gonna recuse myself from giving my personal review of the Optics — these lenses are fantastic.", exJp:"", url:"https://youtu.be/HsSY8CF4iC4?t=205"},
+  {word:"recuse", jp:"忌避する", ex:"I'll tell you what — I'm gonna recuse myself from giving my personal review of the Optics. These lenses are fantastic.", exJp:"光学性能についての個人的なレビューはパスさせてもらうよ。このレンズ最高なんだもん！", url:"https://youtu.be/HsSY8CF4iC4?t=205"},
   {word:"clan", jp:"一族・藩", ex:"You are as its father a clan of two.", exJp:"", url:"https://youtu.be/bbLYFhtA9Cg?t=18"},
   {word:"transgression", jp:"そむき・罪", ex:"I'm going to Mandalore so that I may be forgiven for my transgressions.", exJp:"", url:"https://youtu.be/bbLYFhtA9Cg?t=37"},
   {word:"fracture", jp:"骨折・亀裂", ex:"Fractured our people — where are you then?", exJp:"", url:"https://youtu.be/bbLYFhtA9Cg?t=37"},
@@ -178,6 +134,9 @@ const data = [
   {word:"intuition", jp:"直感・インスピレーション", ex:"Follow my intuition.", exJp:"直感に従って", url:"https://youtu.be/se0oB--AHZw?si=aW8dCHbIVPZr3_wx&t=208"},
   {word:"spot on", jp:"完璧・その通り", ex:"Your observation is spot on. I wanted to capture exactly that feeling.", exJp:"あなたの観察は完璧です。まさにその感覚を捉えたかったんです。", url:""},
   {word:"three-quarter view", jp:"3/4面・斜め斜体", ex:"Capture the subject from eye-level, a three-quarter view, a low-angle shot, and a bird's-eye view.", exJp:"被写体を正対・斜め・煽り・俯瞰で撮る", url:""},
+  {word:"I'm looking to~ / sit at~ / I'd love to stay in touch", jp:"模索中 / 〜に位置する / ぜひ連絡を取り合いたいです", ex:"I'm currently looking to connect with international productions. My commercial background is with Sony, Toyota, NEC — but what I'm really interested in is work that sits at the edge between documentary instinct and brand storytelling. If you work with directors in that space, I'd love to stay in touch.", exJp:"", url:""},
+  {word:"draw", jp:"引き寄せる・惹かれる", ex:"What drew me to Kagii was that he doesn't frame what he does as activism.", exJp:"私が鍵井に惹かれたのは、彼が自分のやっていることを活動主義として捉えていないことです。", url:""},
+  {word:"protagonists / ambiguity", jp:"主人公 / 曖昧さ", ex:"Many Kurosawa protagonists exist in moral ambiguity.", exJp:"黒澤作品の主人公の多くは、道徳的に曖昧な状況に置かれている", url:""},
 ];
 
 let idx = 0;
@@ -248,7 +207,28 @@ function animateBar(durationMs, label, onDone) {
   }, stepMs);
 }
 
-function speak(text, onEnd) {
+function speakWithPauses(text, onEnd) {
+  if (!window.speechSynthesis) { setTimeout(onEnd, 800); return; }
+  // スラッシュで分割して間にポーズを入れる
+  const parts = text.split('/').map(s => s.trim()).filter(s => s.length > 0);
+  if (parts.length <= 1) {
+    speak(text, onEnd);
+    return;
+  }
+  let i = 0;
+  function next() {
+    if (i >= parts.length) { onEnd(); return; }
+    const part = parts[i++];
+    speak(part, () => {
+      if (i < parts.length) {
+        setTimeout(next, 1200); // 単語間のポーズ
+      } else {
+        onEnd();
+      }
+    });
+  }
+  next();
+}
   if (!window.speechSynthesis) { setTimeout(onEnd, 800); return; }
   speechSynthesis.cancel();
   setTimeout(() => {
@@ -266,7 +246,7 @@ function startCurrent() {
   const d = data[idx];
   phaseEl.textContent = '▶ 読み上げ中...';
   barEl.style.width = '0%';
-  speak(d.word, () => {
+  speakWithPauses(d.word, () => {
     animateBar(calcDelay(d.word), 'シャドーイング！声に出して', () => {
       if (d.ex && d.ex.trim() !== '') {
         phaseEl.textContent = '▶ 例文を読み上げ中...';
@@ -309,6 +289,13 @@ function toggleAuto() {
     clearTimer();
     phaseEl.textContent = '停止しました';
   }
+}
+
+function jumpWord(n) {
+  clearTimer();
+  idx = Math.max(0, Math.min(data.length - 1, idx + n));
+  updateDisplay();
+  startCurrent();
 }
 
 function nextWord() {

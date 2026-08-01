@@ -6,20 +6,14 @@
 <title>Vocabulary Shadowing</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-    background: #f5f5f3;
-    color: #1a1a1a;
-    min-height: 100vh;
-    padding: 1rem;
-  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; background: #f5f5f3; color: #1a1a1a; min-height: 100vh; padding: 1rem; }
   .wrap { max-width: 480px; margin: 0 auto; }
   .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; padding: 0 0.25rem; }
   .prog { font-size: 13px; color: #888; }
   .timing-info { font-size: 12px; color: #aaa; }
   .card { background: #fff; border-radius: 14px; border: 1px solid rgba(0,0,0,0.08); padding: 1.4rem 1.25rem; margin-bottom: 0.75rem; }
   .phase { font-size: 12px; font-weight: 500; color: #666; margin-bottom: 0.5rem; min-height: 18px; }
-  .word { font-size: 26px; font-weight: 600; color: #111; margin-bottom: 0.2rem; line-height: 1.25; }
+  .word { font-size: 24px; font-weight: 600; color: #111; margin-bottom: 0.2rem; line-height: 1.3; }
   .jp { font-size: 13px; color: #aaa; margin-bottom: 0.75rem; }
   .example { font-size: 15px; color: #555; line-height: 1.65; font-style: italic; margin-bottom: 0.4rem; white-space: pre-wrap; word-break: break-word; }
   .ex-jp { font-size: 13px; color: #888; margin-bottom: 0.6rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
@@ -59,7 +53,7 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <span class="prog" id="prog">1 / 49</span>
+    <span class="prog" id="prog">1 / 50</span>
     <span class="timing-info" id="timing-info"></span>
   </div>
   <div class="card">
@@ -88,7 +82,7 @@
 
 <script>
 const data = [
-  {word:"versatile", jp:"多才・多用途", ex:"Hoyte van Hoytema is a versatile director of photography.", exJp:"", url:"https://youtu.be/-m62SxtlyQI?t=54"},
+  {word:"versatile", jp:"多才・多用途・多目的", ex:"Hoyte van Hoytema is a versatile director of photography.", exJp:"", url:"https://youtu.be/-m62SxtlyQI?t=54"},
   {word:"solid choice", jp:"堅実な選択", ex:"I think it is a solid choice.", exJp:"", url:"https://youtu.be/H2rKhXN0dws?t=1017"},
   {word:"consist", jp:"成る・成り立つ", ex:"This lens is an f2 consisting of 10 elements in 9 groups.", exJp:"", url:"https://youtu.be/H2rKhXN0dws?t=1017"},
   {word:"blasphemy", jp:"冒涜・不敬", ex:"That sounds like blasphemy.", exJp:"", url:"https://youtu.be/VY1U4bOD2mo?t=67"},
@@ -107,9 +101,9 @@ const data = [
   {word:"embryos", jp:"胚・胎児", ex:"It would be a series of photos of preserved embryos he took in 1965.", exJp:"", url:"https://youtu.be/pIrZw_mNqjg?si=KBiVIN87_haSzrLp&t=272"},
   {word:"peasant", jp:"農民", ex:"You peasants are all the same — no appreciation of beauty.", exJp:"", url:"https://youtu.be/2pSGZt-mhSY?si=91WFFD4b1_Yvyg-J&t=22"},
   {word:"appreciation", jp:"鑑賞・感謝", ex:"No appreciation of beauty.", exJp:"", url:"https://youtu.be/2pSGZt-mhSY?si=91WFFD4b1_Yvyg-J&t=22"},
-  {word:"regard", jp:"注意・尊重", ex:"Beauty would be held in much higher regard.", exJp:"", url:"https://youtu.be/2pSGZt-mhSY?si=91WFFD4b1_Yvyg-J&t=22"},
-  {word:"vacate", jp:"立ち退く・明け渡す", ex:"This is the final order to vacate — we are taking the roof off.", exJp:"", url:"https://youtu.be/2pSGZt-mhSY?si=zCiHtY18XskCfF-A&t=29"},
-  {word:"buckle up", jp:"シートベルトを締める", ex:"Buckle up! It's gonna be a mega video.", exJp:"", url:"https://youtu.be/XxOh12Uhg08?si=SXnX7ri_XuEBMRJ0"},
+  {word:"regard", jp:"注意・尊重", ex:"Beauty would be held in much higher regard.", exJp:"美しさというものも、今よりずっと重宝されただろうに。", url:"https://youtu.be/2pSGZt-mhSY?si=91WFFD4b1_Yvyg-J&t=22"},
+  {word:"vacate", jp:"立ち退く・明け渡す", ex:"This is the final order to vacate — we are taking the roof off.", exJp:"立ち退きのラストチャンスだよ。屋根を剥がすぞ。", url:"https://youtu.be/2pSGZt-mhSY?si=zCiHtY18XskCfF-A&t=29"},
+  {word:"buckle up", jp:"シートベルトを締める", ex:"Buckle up! It's gonna be a mega video.", exJp:"", url:"https://youtu.be/XxOh12Uhg08?si=7OrqYpHFZhkL8RNU&t=48"},
   {word:"abbreviate", jp:"略する・短縮する", ex:"Please do not abbreviate your address on the application form.", exJp:"申請書では住所を省略しないでください。", url:""},
   {word:"distinct", jp:"明確な・別個の", ex:"Watching Sofia Coppola's work, there is often a distinct mood.", exJp:"", url:"https://youtu.be/_6fqTXhUPY8?si=dgb8HluelJFlhReV&t=72"},
   {word:"come across", jp:"出会う・出くわす", ex:"Best 50mm vintage lenses that I've ever come across.", exJp:"", url:"https://youtu.be/H2rKhXN0dws?si=PtF7PJNhCvsWVPpl&t=1110"},
@@ -137,6 +131,7 @@ const data = [
   {word:"I'm looking to~ / sit at~ / I'd love to stay in touch", jp:"模索中 / 〜に位置する / ぜひ連絡を取り合いたいです", ex:"I'm currently looking to connect with international productions. My commercial background is with Sony, Toyota, NEC — but what I'm really interested in is work that sits at the edge between documentary instinct and brand storytelling. If you work with directors in that space, I'd love to stay in touch.", exJp:"", url:""},
   {word:"draw", jp:"引き寄せる・惹かれる", ex:"What drew me to Kagii was that he doesn't frame what he does as activism.", exJp:"私が鍵井に惹かれたのは、彼が自分のやっていることを活動主義として捉えていないことです。", url:""},
   {word:"protagonists / ambiguity", jp:"主人公 / 曖昧さ", ex:"Many Kurosawa protagonists exist in moral ambiguity.", exJp:"黒澤作品の主人公の多くは、道徳的に曖昧な状況に置かれている", url:""},
+  {word:"predation / contend with / detrimental", jp:"捕食 / 対処する・立ち向かう / 極めて有害な", ex:"Predation is a natural threat these penguins contend with daily. The environmental threats, however, are the ones that can be detrimental to their future.", exJp:"捕食は、このペンギンたちが日々直面している自然界の脅威です。しかし彼らの未来にとって致命傷となり得るのは、環境による脅威なのです。", url:""},
 ];
 
 let idx = 0;
@@ -224,7 +219,6 @@ function speakWithPauses(text, onEnd) {
   if (!window.speechSynthesis) { setTimeout(onEnd, 800); return; }
   const parts = text.split('/').map(s => s.trim()).filter(s => s.length > 0);
   if (parts.length <= 1) { speak(text, onEnd); return; }
-  // スラッシュ区切りの場合：最初だけcancel+600ms待機、以降は1200msポーズ
   speechSynthesis.cancel();
   let i = 0;
   function next() {
